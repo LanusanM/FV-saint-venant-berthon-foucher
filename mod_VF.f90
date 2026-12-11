@@ -123,7 +123,6 @@ module VF
         real(pr) :: dt, t
         integer :: n
 
-
         t = 0._pr
         n = 0
         do while (t < Tmax)
@@ -144,9 +143,75 @@ module VF
 
 
 
-    !subroutine mise_a_jour_BF(Nx, w, z, dx, dt)
-    !    integer, intent(in) :: Nx
-    !    real(pr), intent(in) :: dx, dt
+
+    subroutine mise_a_jour_BF(Nx, w, z, dt, dx)
+        integer,                   intent(in)    :: Nx
+        real(pr), dimension(:,0:), intent(inout) :: w        
+        real(pr), dimension(0:),   intent(in)    :: z        
+        real(pr),                  intent(in)    :: dt, dx
+        real(pr), dimension(2, 0:Nx+1) :: W_s      
+        real(pr), dimension(0:Nx+1)    :: Xm       
+        real(pr), dimension(2, 0:Nx)   :: F        
+        real(pr), dimension(0:Nx)      :: Xi, Hi   
+        real(pr) :: h_loc, u_loc, H_surf
+        integer  :: i
+
+        do i = 0, Nx+1
+        h_loc  = w(1,i)
+        H_surf = h_loc + z(i)                    
+        if (h_loc > eps) then
+            u_loc = w(2,i) / h_loc
+        else
+            u_loc = 0.0_pr                         
+        end if
+        W_s(1,i) = H_surf
+        W_s(2,i) = H_surf * u_loc                 
+        Xm(i)    = h_loc / H_surf                 
+        end do
+
+        
+        do i = 0, Nx
+        F(:,i) = flux_HLL(W_s(:,i), W_s(:,i+1))
+        if (F(1,i) > 0.0_pr) then                 
+            Xi(i) = Xm(i)
+            Hi(i) = W_s(1,i)
+        else                                      
+            Xi(i) = Xm(i+1)
+            Hi(i) = W_s(1,i+1)
+        end if
+        end do
+
+        do i = 1, Nx
+        w(:,i) = w(:,i) - dt/dx * ( Xi(i)*F(:,i) - Xi(i-1)*F(:,i-1) )
+        w(2,i) = w(2,i) + 0.5_pr*g*dt/dx * Hi(i-1)*Hi(i) * ( Xi(i) - Xi(i-1) )   ! terme source
+        end do
+    end subroutine mise_a_jour_BF
+
+
+
+    subroutine resolution_1D_BF(Nx, w, z, dx, CFL, Tmax)
+        integer, intent(in) :: Nx
+        real(pr), dimension(:,0:), intent(inout) :: w
+        real(pr), dimension(0:), intent(in) :: z
+        real(pr), intent(in) :: dx, CFL, Tmax
+        real(pr) :: dt, t
+        integer :: n
+
+
+        t = 0._pr
+        n = 0
+        do while (t < Tmax)
+            call conditions_limites(Nx,w)
+            dt = pas_de_temps(Nx,w,dx, CFL)
+            dt = min(dt, Tmax - t)
+            call mise_a_jour_BF(Nx, w, z, dt, dx)
+            t = t + dt
+            n = n + 1
+        end do
+
+        print *, "Fin du calcul : t =", t, " en", n, "pas de temps"
+
+    end subroutine resolution_1D_BF
 
     
 end module VF

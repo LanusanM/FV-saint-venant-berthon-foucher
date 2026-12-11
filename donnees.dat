@@ -6,9 +6,10 @@
 0.0        ! ymin   (ignoré en 1D)
 1.0        ! ymax   (ignoré en 1D)
 5.0        ! xb     : position du barrage en x
-1.0        ! Tmax
+10.0        ! Tmax
 0.5        ! CFL
-1          ! cas
+2        ! cas
+2         ! schéma
 2.0        ! hG
 0.5        ! hD
 0.1        ! z0

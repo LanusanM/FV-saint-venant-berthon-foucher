@@ -7,7 +7,7 @@ program main
     use solution_exacte
     implicit none
 
-    integer :: Nx, Ny, dim, cas
+    integer :: Nx, Ny, dim, cas, schema
     real(pr) :: xmin, xmax, ymin, ymax, Tmax, CFL, hG, hD, xb, z0
 
     integer :: i
@@ -15,7 +15,7 @@ program main
     real(pr), dimension(:), allocatable :: x, z
     real(pr), dimension(:,:), allocatable :: w, w_ex
 
-    call read_param("donnees.dat" ,dim, Nx, Ny, xmin, xmax, ymin, ymax, xb, Tmax, CFL, cas, hG, hD, z0)
+    call read_param("donnees.dat" ,dim, Nx, Ny, xmin, xmax, ymin, ymax, xb, Tmax, CFL, cas, hG, hD, z0, schema)
 
     dx = (xmax-xmin)/Nx
     allocate(x(0:Nx+1), z(0:Nx+1), w(dim + 1, 0:Nx+1), w_ex(dim + 1,0:Nx+1))
@@ -26,36 +26,41 @@ program main
 
 
 
+
     select case (cas)
     case (1)
         call init_rupture_barrage(Nx, x, xb, hG, hD, w, z, z0)
-        call resolution_1D(Nx, w, dx, CFL, Tmax)
-        call ecrire_resultats(Nx, x, w, z, "final.dat")
-
-        call init_rupture_barrage(Nx, x, xb, hG, hD, w_ex, z, z0)
-        call solution_exacte_barrage(Nx, x, Tmax, xb, hG, hD, w_ex)
-        call ecrire_resultats(Nx, x, w_ex, z, "exacte.dat")
-        
-        print *, "Erreur L1 :", erreur_L1(Nx, w, w_ex, dx)
-
-
-
-
     case (2)
-        !lac au repos
-
-
-
-
+        call init_lac_repos(Nx, x, z0, w, z)
     case default
         print *, "Cas-test inconnu :", cas
         stop
     end select
-    
-    
 
 
 
+    select case (schema)
+    case (1)
+        call resolution_1D(Nx, w, dx, CFL, Tmax)
+    case (2)
+        call resolution_1D_BF(Nx, w, z, dx, CFL, Tmax)
+    case default
+        print *, "Schema inconnu :", schema
+        stop
+    end select
+
+    call ecrire_resultats(Nx, x, w, z, "final.dat")
+
+
+    select case (cas)
+    case (1)
+        call solution_exacte_barrage(Nx, x, Tmax, xb, hG, hD, w_ex)
+        call ecrire_resultats(Nx, x, w_ex, z, "exacte.dat")
+        print *, "Erreur L1 :", erreur_L1(Nx, w, w_ex, dx)
+    case (2)
+        print *, "max |hu|      :", maxval(abs(w(2,1:Nx)))
+        print *, "ecart sur h+z :", maxval(w(1,1:Nx) + z(1:Nx)) - minval(w(1,1:Nx) + z(1:Nx))
+    end select
 
 
     deallocate(x, z, w, w_ex)

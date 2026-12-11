@@ -6,8 +6,8 @@ module sortie
     contains
 
 
-   subroutine read_param(fichier ,dim, Nx, Ny, xmin, xmax, ymin, ymax, xb, Tmax, CFL, cas, hG, hD, z0)
-      integer, intent(out) :: dim, Nx, Ny,cas
+   subroutine read_param(fichier ,dim, Nx, Ny, xmin, xmax, ymin, ymax, xb, Tmax, CFL, cas, hG, hD, z0, schema)
+      integer, intent(out) :: dim, Nx, Ny,cas, schema
       character(len=*), intent(in) :: fichier
       real(pr), intent(out) :: xmin, xmax, ymin, ymax, xb, Tmax, CFL, hG, hD, z0
 
@@ -24,9 +24,11 @@ module sortie
       read(2,*) Tmax
       read(2,*) CFL
       read(2,*) cas
+      read(2,*) schema
       read(2,*) hG
       read(2,*) hD
       read(2,*) z0
+
 
       close(2)
 
