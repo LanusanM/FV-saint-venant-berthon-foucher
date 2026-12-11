@@ -71,6 +71,19 @@ module VF
     end subroutine conditions_limites
 
 
+    subroutine conditions_limites_bosse(Nx, w, q_in, h_out)
+        integer, intent(in) :: Nx
+        real(pr), dimension(:,0:), intent(inout) :: w
+        real(pr), intent(in) :: q_in, h_out
+
+        w(1,0) = w(1,1)
+        w(2,0) = q_in
+
+        w(1,Nx+1) = h_out
+        w(2,Nx+1) = w(2,Nx)
+    end subroutine conditions_limites_bosse
+
+
 
     function pas_de_temps(Nx, w, dx, CFL) result(dt)
         integer, intent(in) :: Nx
@@ -189,11 +202,11 @@ module VF
 
 
 
-    subroutine resolution_1D_BF(Nx, w, z, dx, CFL, Tmax)
-        integer, intent(in) :: Nx
+    subroutine resolution_1D_BF(Nx, w, z, dx, CFL, Tmax, cas, q_in, h_out)
+        integer, intent(in) :: Nx, cas
         real(pr), dimension(:,0:), intent(inout) :: w
         real(pr), dimension(0:), intent(in) :: z
-        real(pr), intent(in) :: dx, CFL, Tmax
+        real(pr), intent(in) :: dx, CFL, Tmax, q_in, h_out
         real(pr) :: dt, t
         integer :: n
 
@@ -201,7 +214,11 @@ module VF
         t = 0._pr
         n = 0
         do while (t < Tmax)
-            call conditions_limites(Nx,w)
+            if (cas == 3) then
+                call conditions_limites_bosse(Nx, w, q_in, h_out)
+            else
+                call conditions_limites(Nx, w)
+            end if
             dt = pas_de_temps(Nx,w,dx, CFL)
             dt = min(dt, Tmax - t)
             call mise_a_jour_BF(Nx, w, z, dt, dx)

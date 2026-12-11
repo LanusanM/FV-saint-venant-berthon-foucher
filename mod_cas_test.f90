@@ -45,6 +45,24 @@ module cas_test
         end do
     end subroutine init_lac_repos
 
+    subroutine init_bosse(Nx, x, H0, w, z)
+        integer, intent(in) :: Nx
+        real(pr), dimension(0:), intent(in) :: x
+        real(pr), intent(in) :: H0
+        real(pr), dimension(:,0:), intent(out) :: w
+        real(pr), dimension(0:), intent(out) :: z
+        integer :: i
+
+        do i = 0, Nx+1
+            if (x(i) > 8.0_pr .and. x(i) < 12.0_pr) then
+            z(i) = 0.3_pr - 0.05_pr*(x(i) - 10.0_pr)**2
+            else
+            z(i) = 0.1_pr
+            end if
+            w(1,i) = H0 - z(i)
+            w(2,i) = 0.0_pr
+        end do
+    end subroutine init_bosse
 
 
 

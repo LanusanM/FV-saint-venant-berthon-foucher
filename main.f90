@@ -8,7 +8,7 @@ program main
     implicit none
 
     integer :: Nx, Ny, dim, cas, schema
-    real(pr) :: xmin, xmax, ymin, ymax, Tmax, CFL, hG, hD, xb, z0
+    real(pr) :: xmin, xmax, ymin, ymax, Tmax, CFL, hG, hD, xb, z0, q_in, h_out
 
     integer :: i
     real(pr) :: dx
@@ -43,7 +43,7 @@ program main
     case (1)
         call resolution_1D(Nx, w, dx, CFL, Tmax)
     case (2)
-        call resolution_1D_BF(Nx, w, z, dx, CFL, Tmax)
+        call resolution_1D_BF(Nx, w, z, dx, CFL, Tmax, cas, q_in, h_out)
     case default
         print *, "Schema inconnu :", schema
         stop
