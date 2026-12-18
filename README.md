@@ -1,4 +1,4 @@
-# VF-saint-venant-berthon-foucher
+# FV-saint-venant-berthon-foucher
 
 Schéma de Berthon-Foucher pour Saint-Venant avec topographie, en 1D puis 2D. Fortran 90.
 
