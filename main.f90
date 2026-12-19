@@ -3,8 +3,10 @@ program main
     use parametres
     use cas_test
     use VF
+    use VF_2D
     use sortie
     use solution_exacte
+    use flux
     implicit none
 
     integer :: Nx, Ny, dim, cas, schema
