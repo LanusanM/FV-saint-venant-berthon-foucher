@@ -1,15 +1,15 @@
-1         ! dim    : 1 = 1D, 2 = 2D
-200        ! Nx     : nombre de mailles en x
-1          ! Ny     : nombre de mailles en y (ignoré en 1D)
+2          ! dim    : 1 = 1D, 2 = 2D
+250        ! Nx     : nombre de mailles en x
+50         ! Ny     : nombre de mailles en y (ignoré en 1D)
 0.0        ! xmin
-10.0       ! xmax
+5.0       ! xmax
 0.0        ! ymin   (ignoré en 1D)
-1.0        ! ymax   (ignoré en 1D)
-5.0        ! xb     : position du barrage en x
-10.0        ! Tmax
+1.0       ! ymax   (ignoré en 1D)
+0.7        ! xb     : position du barrage en x
+1.0       ! Tmax
 0.5        ! CFL
 1          ! cas
-1         ! schéma
-2.0        ! hG
-0.5        ! hD
+1          ! schéma
+1.9        ! hG
+0.0        ! hD
 0.01       ! z0

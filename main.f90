@@ -73,7 +73,7 @@ program main
 
 
 
-        
+
 
     case(2)
         dx = (xmax-xmin)/Nx
@@ -86,6 +86,18 @@ program main
             y(j) = ymin + (j - 0.5_pr)*dy
         end do
 
+        print *, "reussite"
+        
+        select case (cas)
+        case (1)
+            call init_barrage_2D(Nx, Ny, x, y, xb, hG, hD, w2, z2)
+        case (2)
+            call init_lac_repos_2D(Nx, Ny, x, y, 1.9_pr, w2, z2)
+        case default
+            print *, "Cas-test inconnu :", cas
+            stop
+        end select
+        call ecrire_resultats_2D(Nx, Ny, x, y, w2, z2, "init2D.dat")
 
 
 

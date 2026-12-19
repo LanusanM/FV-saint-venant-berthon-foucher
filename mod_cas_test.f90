@@ -111,9 +111,4 @@ module cas_test
         end do
     end subroutine init_lac_repos_2D
 
-
-
-
-
-
 end module cas_test
