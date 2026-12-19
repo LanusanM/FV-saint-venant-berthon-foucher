@@ -65,6 +65,53 @@ module cas_test
     end subroutine init_bosse
 
 
+    function topo_bosse_2D(x, y) result(z)
+        real(pr), intent(in) :: x, y
+        real(pr) :: z
+        z = 0.1_pr + 1.5_pr*max(0.0_pr, 1.0_pr - ((x-2.5_pr)**2 + (y-0.5_pr)**2)/0.04_pr)
+    end function topo_bosse_2D
+
+    subroutine init_barrage_2D(Nx, Ny, x, y, xb, hG, hD, w, z)
+        integer, intent(in) :: Nx, Ny
+        real(pr), dimension(0:), intent(in) :: x, y
+        real(pr), intent(in) :: xb, hG, hD
+        real(pr), dimension(:,0:,0:), intent(out) :: w
+        real(pr), dimension(0:,0:), intent(out) :: z
+        integer :: i, j
+
+        do j = 0, Ny+1
+            do i = 0, Nx+1
+            z(i,j) = topo_bosse_2D(x(i), y(j))
+            if (x(i) < xb) then
+                w(1,i,j) = hG
+            else
+                w(1,i,j) = hD
+            end if
+            w(2,i,j) = 0.0_pr
+            w(3,i,j) = 0.0_pr
+            end do
+        end do
+    end subroutine init_barrage_2D
+
+    subroutine init_lac_repos_2D(Nx, Ny, x, y, H0, w, z)
+        integer, intent(in) :: Nx, Ny
+        real(pr), dimension(0:), intent(in) :: x, y
+        real(pr), intent(in) :: H0
+        real(pr), dimension(:,0:,0:), intent(out) :: w
+        real(pr), dimension(0:,0:), intent(out) :: z
+        integer :: i, j
+
+        do j = 0, Ny+1
+            do i = 0, Nx+1
+            z(i,j)   = topo_bosse_2D(x(i), y(j))
+            w(1,i,j) = H0 - z(i,j)
+            w(2,i,j) = 0.0_pr
+            w(3,i,j) = 0.0_pr
+            end do
+        end do
+    end subroutine init_lac_repos_2D
+
+
 
 
 
