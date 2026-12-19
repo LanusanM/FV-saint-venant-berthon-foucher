@@ -1,5 +1,6 @@
 FC     = gfortran
 FFLAGS = -O2 -Wall -fcheck=all
+export SDKROOT := $(shell xcrun --sdk macosx --show-sdk-path)
 
 OBJS = mod_parametres.o mod_cas_test.o mod_VF.o mod_solution_exacte.o mod_sortie.o main.o
 

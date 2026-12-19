@@ -1,0 +1,18 @@
+# Compilation Fortran
+*.o
+*.mod
+run
+
+# Fichiers de résultats générés par le code
+init.dat
+final.dat
+exacte.dat
+final_*.dat
+
+# Figures générées par les scripts Python
+*.png
+
+# Système et éditeur
+.DS_Store
+.vscode/
+__pycache__/
