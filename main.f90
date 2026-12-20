@@ -95,11 +95,18 @@ program main
             call init_barrage_2D(Nx, Ny, x, y, xb, hG, hD, w2, z2)
         case (2)
             call init_lac_repos_2D(Nx, Ny, x, y, 1.9_pr, w2, z2)
+            call resolution_2D_BF(Nx, Ny, w2, z2, dx, dy, CFL, Tmax)
+            call ecrire_resultats_2D(Nx, Ny, x, y, w2, z2, "final2D.dat")
+            if (cas == 2) then
+            print *, "max |hu| :", maxval(abs(w2(2,1:Nx,1:Ny)))
+            print *, "max |hv| :", maxval(abs(w2(3,1:Nx,1:Ny)))
+            end if
         case default
             print *, "Cas-test inconnu :", cas
             stop
         end select
         call ecrire_resultats_2D(Nx, Ny, x, y, w2, z2, "init2D.dat")
+        
 
 
 
