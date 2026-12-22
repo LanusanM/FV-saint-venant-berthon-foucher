@@ -16,3 +16,4 @@ final_*.dat
 .DS_Store
 .vscode/
 __pycache__/
+resultats/

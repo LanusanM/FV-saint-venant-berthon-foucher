@@ -12,6 +12,7 @@ program main
     integer :: Nx, Ny, dim, cas, schema
     real(pr) :: xmin, xmax, ymin, ymax, Tmax, CFL, hG, hD, xb, z0, q_in, h_out
 
+
     integer :: i, j
     real(pr) :: dx, dy
     real(pr), dimension(:), allocatable :: x, y, z
@@ -52,13 +53,13 @@ program main
             stop
         end select
 
-        call ecrire_resultats(Nx, x, w, z, "final.dat")
+        call ecrire_resultats(Nx, x, w, z, "resultats/final.dat")
 
 
         select case (cas)
         case (1)
             call solution_exacte_barrage(Nx, x, Tmax, xb, hG, hD, w_ex)
-            call ecrire_resultats(Nx, x, w_ex, z, "exacte.dat")
+            call ecrire_resultats(Nx, x, w_ex, z, "resultats/exacte.dat")
             print *, "Erreur L1 :", erreur_L1(Nx, w, w_ex, dx)
         case (2)
             print *, "max |hu|      :", maxval(abs(w(2,1:Nx)))
@@ -100,11 +101,11 @@ program main
             print *, "Cas-test inconnu :", cas
             stop
         end select
-        call ecrire_resultats_2D(Nx, Ny, x, y, w2, z2, "init2D.dat")
+        call ecrire_resultats_2D(Nx, Ny, x, y, w2, z2, "resultats/init2D.dat")
 
         ! 2. résolution et écriture (pour tous les cas)
         call resolution_2D_BF(Nx, Ny, w2, z2, dx, dy, CFL, Tmax)
-        call ecrire_resultats_2D(Nx, Ny, x, y, w2, z2, "final2D.dat")
+        call ecrire_resultats_2D(Nx, Ny, x, y, w2, z2, "resultats/final2D.dat")
 
         ! 3. vérifications
         select case (cas)
