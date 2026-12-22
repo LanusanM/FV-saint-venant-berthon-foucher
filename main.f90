@@ -1,6 +1,7 @@
 program main
 
     use parametres
+    use maillage
     use cas_test
     use VF
     use VF_2D
@@ -13,7 +14,6 @@ program main
     real(pr) :: xmin, xmax, ymin, ymax, Tmax, CFL, hG, hD, xb, z0, q_in, h_out
 
 
-    integer :: i, j
     real(pr) :: dx, dy
     real(pr), dimension(:), allocatable :: x, y, z
     real(pr), dimension(:,:), allocatable :: w, w_ex, z2
@@ -24,12 +24,10 @@ program main
 
     select case (dim)
     case(1)
-        dx = (xmax-xmin)/Nx
-        allocate(x(0:Nx+1), z(0:Nx+1), w(dim + 1, 0:Nx+1), w_ex(dim + 1,0:Nx+1))
+        call maillage_1D(Nx, xmin, xmax, dx, x)
+        allocate(z(0:Nx+1), w(dim + 1, 0:Nx+1), w_ex(dim + 1,0:Nx+1))
 
-        do i = 0, Nx+1
-            x(i) = xmin + (i-0.5_pr)*dx
-        end do
+        
 
         select case (cas)
         case (1)
@@ -79,17 +77,8 @@ program main
 
 
     case(2)
-        dx = (xmax-xmin)/Nx
-        dy = (ymax-ymin)/Ny
-        allocate(x(0:Nx+1), y(0:Ny+1), z2(0:Nx+1, 0:Ny+1), w2(3, 0:Nx+1, 0:Ny+1))
-        do i = 0, Nx+1
-            x(i) = xmin + (i - 0.5_pr)*dx
-        end do
-        do j = 0, Ny+1
-            y(j) = ymin + (j - 0.5_pr)*dy
-        end do
-
-        print *, "reussite"
+        call maillage_2D(Nx, Ny, xmin, xmax, ymin, ymax, dx, dy, x, y)
+        allocate(z2(0:Nx+1, 0:Ny+1), w2(3, 0:Nx+1, 0:Ny+1))
         
 
         select case (cas)
