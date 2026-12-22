@@ -87,6 +87,7 @@ module sortie
             end if
             write(20,'(7ES16.8)') x(i), y(j), h, u, v, h + z(i,j), z(i,j)
          end do
+         write(20,*) 
       end do
       close(20)
    end subroutine ecrire_resultats_2D

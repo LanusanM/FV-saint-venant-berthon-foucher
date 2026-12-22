@@ -8,7 +8,7 @@
 0.7        ! xb     : position du barrage en x
 1.0       ! Tmax
 0.5        ! CFL
-2          ! cas
+1        ! cas
 1          ! schéma
 1.9        ! hG
 0.0        ! hD
