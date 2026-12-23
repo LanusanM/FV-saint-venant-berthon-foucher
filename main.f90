@@ -10,14 +10,14 @@ program main
     use solution_exacte
     implicit none
 
-    ! Paramètres lus dans donnees.dat
+
     integer  :: dim, Nx, Ny, cas, schema
     real(pr) :: xmin, xmax, ymin, ymax, xb, Tmax, CFL, hG, hD, z0
 
-    ! Conditions aux limites du cas de la bosse (§6.2), inutilisées sinon
-    real(pr) :: q_in, h_out
 
-    ! Maillage et inconnues
+    real(pr) :: q_in, h_out, H0
+
+
     real(pr) :: dx, dy
     real(pr), dimension(:),     allocatable :: x, y, z
     real(pr), dimension(:,:),   allocatable :: w, w_ex, z2
@@ -45,6 +45,21 @@ program main
             call init_rupture_barrage(Nx, x, xb, hG, hD, w, z, z0)
         case (2)
             call init_lac_repos(Nx, x, z0, w, z)
+        case (3)   ! bosse, écoulement fluvial (§6.2)
+            H0 = 2.0_pr  
+            q_in = 4.42_pr  
+            h_out = 2.0_pr
+            call init_bosse(Nx, x, H0, w, z)
+        case (4)   ! bosse, transcritique sans choc (§6.2, Fig. 6)
+            H0 = 0.66_pr 
+            q_in = 1.53_pr 
+            h_out = 0.66_pr
+            call init_bosse(Nx, x, H0, w, z)
+        case (5)   ! bosse, transcritique avec choc (§6.2, Fig. 8)
+            H0 = 0.33_pr  
+            q_in = 0.18_pr 
+            h_out = 0.33_pr
+            call init_bosse(Nx, x, H0, w, z)
         case default
             print *, "Cas-test inconnu :", cas
             stop
@@ -72,6 +87,8 @@ program main
         case (2)
             print *, "max |hu|      :", maxval(abs(w(2,1:Nx)))
             print *, "ecart sur h+z :", maxval(w(1,1:Nx) + z(1:Nx)) - minval(w(1,1:Nx) + z(1:Nx))
+        case (3:5)
+            print *, "hu min / max  :", minval(w(2,1:Nx)), maxval(w(2,1:Nx))
         end select
 
         deallocate(x, z, w, w_ex)
