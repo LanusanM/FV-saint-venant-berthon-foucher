@@ -83,18 +83,21 @@ contains
 
     end function erreur_L1
 
-    
 
+    function erreur_L2(Nx, w, w_ex, dx) result(err)
+        integer,                   intent(in) :: Nx
+        real(pr), dimension(:,0:), intent(in) :: w      ! solution numérique
+        real(pr), dimension(:,0:), intent(in) :: w_ex   ! solution exacte
+        real(pr),                  intent(in) :: dx
+        real(pr) :: err
+        integer  :: i
 
-  
+        err = 0.0_pr
+        do i = 1, Nx
+            err = err + (w(1,i) - w_ex(1,i))**2 * dx
+        end do
+        err = sqrt(err)
 
-
-
-
-
-
-  ! hauteur_plateau, solution_exacte_barrage, erreur_L1
-
-
+    end function erreur_L2
 
 end module solution_exacte
