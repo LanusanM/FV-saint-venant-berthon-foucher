@@ -1,8 +1,8 @@
 # Vue 3D de la surface libre h+z, colorée par la hauteur d'eau h (style Fig. 21)
-# Usage : gnuplot -c trace_2D_3D.plt final2D.dat
+# Usage : gnuplot -c plot/trace_3D.plt resultats/final2D.dat
 # Colonnes : x y h u v h+z z, avec une ligne vide après chaque i
 
-if (ARGC > 0) { fichier = ARG1 } else { fichier = "final2D.dat" }
+if (ARGC > 0) { fichier = ARG1 } else { fichier = "resultats/final2D.dat" }
 sortie = fichier[1:strlen(fichier)-4]."_3D.png"
 
 set terminal pngcairo size 1100,650 font ",11"
