@@ -8,6 +8,7 @@ init.dat
 final.dat
 exacte.dat
 final_*.dat
+resultats/init2D.dat
 
 # Figures générées par les scripts Python
 *.png

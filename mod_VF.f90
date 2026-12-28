@@ -176,6 +176,18 @@ module VF
 
     end subroutine resolution_1D_BF
 
+    function minmod(a, b) result(m)
+        real(pr), intent(in) :: a, b
+        real(pr) :: m
+        if (a*b <= 0.0_pr) then
+        m = 0.0_pr
+        else if (abs(a) < abs(b)) then
+        m = a
+        else
+        m = b
+        end if
+    end function minmod
+
 
     
 end module VF
