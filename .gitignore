@@ -9,6 +9,7 @@ final.dat
 exacte.dat
 final_*.dat
 init2D.dat
+serie_2D.sh
 
 # Figures générées par les scripts Python
 *.png
